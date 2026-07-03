@@ -32,6 +32,8 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+
+
 ### Suggested workflow
 
 1. Read the scenario carefully and identify requirements and edge cases.
@@ -47,11 +49,14 @@ pip install -r requirements.txt
 Paste a sample of your app's CLI or Streamlit output here so a reader can see what a generated plan looks like:
 
 ```
-# e.g.:
-# Daily plan for Biscuit (Golden Retriever):
-#   08:00 — Morning walk (30 min) [priority: high]
-#   09:00 — Feeding (10 min) [priority: high]
-#   ...
+       PAWPAL+ — TODAY'S SCHEDULE
+========================================
+[○] 08:00  |  Biscuit     |  Morning walk around the block
+[○] 12:00  |  Luna        |  Lunch feeding — no chicken
+[○] 15:30  |  Luna        |  Afternoon walk at the park
+[○] 17:00  |  Biscuit     |  Evening pickup from daycare
+========================================
+Total tasks: 4  |  Incomplete: 4
 ```
 
 ## 🧪 Testing PawPal+

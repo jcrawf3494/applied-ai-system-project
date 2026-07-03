@@ -62,6 +62,12 @@ Caretaker
 
 - Did your design change during implementation?
 - If yes, describe at least one change and why you made it.
+Based on the prompt for the AI to check the skeleton it made it offered these suggestions as changes. 
+Location	Change
+Activity	Add pet_name: str and caretaker_name: str fields
+Pet	Add owner: Optional[Owner] = None
+Caretaker	Change schedule to schedules: List[Schedule]
+Activity	Move schedule_walk/schedule_pickup to Caretaker or Schedule
 
 ---
 
