@@ -63,17 +63,27 @@ Total tasks: 4  |  Incomplete: 4
 
 ```bash
 # Run the full test suite:
-pytest
-
+py -m pytest .\tests_pawpal.py  
+py -m pytest .\tests\test_pawpal.py
 # Run with coverage:
 pytest --cov
 ```
 
 Sample test output:
+plugins: anyio-4.13.0
+collected 19 items                                                                                                                                                     
 
-```
+tests\test_pawpal.py ...................                                                                                                                         [100%]
+
+========================================================================= 19 passed in 0.16s ==================
 # Paste your pytest output here
-```
+```========================================================================= test session starts =========================================================================
+platform win32 -- Python 3.12.6, pytest-9.1.0, pluggy-1.6.0
+rootdir: C:\Users\Josh\Downloads\Codepath_Paw_Project\ai110-module2show-pawpal-starter
+plugins: anyio-4.13.0
+collected 28 items                                                                                                                                                     
+
+tests_pawpal.py .........................gi
 
 ## 📐 Smarter Scheduling
 
