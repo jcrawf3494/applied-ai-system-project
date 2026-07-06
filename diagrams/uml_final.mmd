@@ -1,0 +1,111 @@
+classDiagram
+    class Activity {
+        +String type
+        +String description
+        +String date
+        +String time
+        +String frequency
+        +int durationMinutes
+        +int priority
+        +String status
+        +Boolean isComplete
+        +String petName
+        +String caretakerName
+        +markComplete() void
+        +changeTime(newTime) void
+        +startMinutes() int
+        +endMinutes() int
+        +endTime() String
+        +overlaps(other) Boolean
+        +isRecurring() Boolean
+        +createNextOccurrence() Activity
+    }
+
+    class Pet {
+        +String name
+        +String breed
+        +List~String~ allergies
+        +String notes
+        +List~Activity~ activities
+        +Owner owner
+        +addActivity(activity) void
+        +addNotes(note) void
+        +updateInfo() void
+    }
+
+    class Owner {
+        +String name
+        +String contactInfo
+        +String paymentInfo
+        +List~Pet~ pets
+        +addOwner() void
+        +linkOwnerToPet(pet) void
+        +addAdditionalPet(pet) void
+        +contactOwner() void
+        +takePayment() void
+        +getAllTasks() List~Activity~
+    }
+
+    class Schedule {
+        +String date
+        +List~Activity~ activities
+        +addActivity(activity) void
+        +getDailySchedule() List~Activity~
+        +getTasksForPet(pet) List~Activity~
+    }
+
+    class Caretaker {
+        +String name
+        +String contactInfo
+        +Boolean availability
+        +List~Pet~ assignedPets
+        +List~Schedule~ schedules
+        +addAssignment(pet) void
+        +addSchedule(schedule) void
+        +modifySchedule(date, oldActivity, newActivity) void
+        +contact() void
+        +scheduleWalk(pet, date, time) void
+        +schedulePickup(pet, date, time) void
+        -getOrCreateSchedule(date) Schedule
+    }
+
+    class PlanEntry {
+        +Activity activity
+        +String scheduledTime
+        +String originalTime
+        +Boolean wasMoved
+        +String reason
+    }
+
+    class Scheduler {
+        +List~Owner~ owners
+        +List~Caretaker~ caretakers
+        +addOwner(owner) void
+        +addCaretaker(caretaker) void
+        +getAllTasks() List~Activity~
+        +getTasksByDate(date) List~Activity~
+        +getTasksByPet(petName) List~Activity~
+        +getIncompleteTasks() List~Activity~
+        +markTaskComplete(activity) Activity
+        +changeTaskTime(activity, newTime) void
+        +addTask(pet, activity) void
+        +sortTasksByTime(tasks) List~Activity~
+        +getDailySchedule(date) List~Activity~
+        +detectConflicts(date) List~String~
+        +findNextFreeSlot(date, durationMinutes, afterTime) String
+        +buildPlan(date, apply) List~PlanEntry~
+        +explainSchedule(date) List~String~
+        +checkAllergyConflicts(date) List~String~
+        +assignCaretakers(date) List
+        -findPet(petName) Pet
+    }
+
+    Owner "1" --> "*" Pet : owns
+    Pet "1" --> "*" Activity : has
+    Caretaker "*" --> "*" Pet : assigned to
+    Caretaker "1" --> "*" Schedule : manages
+    Schedule "1" *-- "*" Activity : contains
+    Scheduler "1" --> "*" Owner : coordinates
+    Scheduler "1" --> "*" Caretaker : caretaker pool
+    Scheduler ..> PlanEntry : produces
+    PlanEntry "1" --> "1" Activity : wraps
