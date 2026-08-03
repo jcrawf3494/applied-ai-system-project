@@ -1,0 +1,77 @@
+%% PawPal+ system diagram
+%% Components, data flow (input -> process -> output), and where humans
+%% and automated tests check the system's results.
+
+flowchart TD
+
+    subgraph INPUT["Input — intake (app.py, Front desk page)"]
+        OWNER["Pet owner fills out the request form<br/>(tasks, times, priority, preferred staffer)"]
+        STAFF["Staff member does intake for an owner<br/>(sees live availability suggestions)"]
+        DEMO["Demo fixture (demo_data.py)<br/>10 employees + 20 pets with<br/>conflicting requests"]
+    end
+
+    subgraph DATA["Domain model (pawpal_system.py)"]
+        RECORDS["Owners / Pets<br/>(allergies, notes)"]
+        ROSTER["Employee roster<br/>(weekly shifts, skills, bookings)"]
+        TASKS["Pending Activities for the date<br/>(type, time, duration, priority,<br/>preferred employee)"]
+    end
+
+    subgraph ENGINE["Staffing engine (Scheduler.build_staffed_schedule)"]
+        SORTP["1. Sort tasks by priority,<br/>then requested time"]
+        QUALIFY["2. Filter staff by skill<br/>(can they do this task type?)"]
+        PREF["3. Try the owner's preferred staffer<br/>(at the requested time, or their<br/>next opening that day)"]
+        SLOT["4. Otherwise: earliest opening among<br/>qualified staff, ties to lightest load;<br/>pet's own bookings block every candidate"]
+        COMMIT["5. Commit: assign staffer + time,<br/>record a written reason"]
+        FLAG["Unstaffable task → returned<br/>unassigned with an explanation"]
+    end
+
+    subgraph CHECKS["Safety checks (Scheduler)"]
+        CONFLICT["detect_conflicts:<br/>same pet / same staffer overlaps"]
+        ALLERGY["check_allergy_conflicts:<br/>feedings vs. listed allergens"]
+    end
+
+    subgraph OUTPUT["Output (app.py)"]
+        BOARD["Day board: run sheet +<br/>per-staffer schedules"]
+        WHY["'Why each task landed where it did'<br/>explanations"]
+        WARN["Warnings: unstaffed tasks, missed<br/>preferences, allergy risks, conflicts"]
+    end
+
+    subgraph HUMAN["Humans in the loop"]
+        REVIEW["Front desk reviews warnings,<br/>resolves unstaffed tasks,<br/>moves times manually"]
+        CONFIRM["Owner confirms the plan<br/>and the assigned staffer"]
+    end
+
+    subgraph TESTING["Automated testing (pytest)"]
+        T1["tests/test_pawpal.py<br/>sorting, recurrence,<br/>conflict detection"]
+        T2["tests/test_staffing.py<br/>skills, shifts, preferences,<br/>double-booking safety, suggestions"]
+    end
+
+    OWNER --> TASKS
+    STAFF --> TASKS
+    DEMO --> RECORDS
+    DEMO --> ROSTER
+    DEMO --> TASKS
+    RECORDS --> TASKS
+
+    TASKS --> SORTP --> QUALIFY --> PREF --> SLOT --> COMMIT
+    ROSTER --> QUALIFY
+    PREF -. "preferred staffer unavailable or unqualified" .-> SLOT
+    SLOT -. "no qualified staffer free" .-> FLAG
+
+    COMMIT --> CONFLICT
+    COMMIT --> ALLERGY
+    FLAG --> WARN
+
+    CONFLICT --> WARN
+    ALLERGY --> WARN
+    COMMIT --> BOARD
+    COMMIT --> WHY
+
+    BOARD --> REVIEW
+    WARN --> REVIEW
+    WHY --> CONFIRM
+    REVIEW -- "edits & re-runs the matcher" --> TASKS
+    ROSTER --> STAFF
+
+    ENGINE -. "verified by" .- TESTING
+    CHECKS -. "verified by" .- TESTING

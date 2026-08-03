@@ -1,0 +1,1947 @@
+{
+  "schema_version": 2,
+  "owners": [
+    {
+      "name": "Maria Santos",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Biscuit",
+          "breed": "Beagle",
+          "allergies": [
+            "chicken"
+          ],
+          "notes": "Food-motivated; check treat labels.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Morning neighborhood walk",
+              "date": "2026-08-03",
+              "time": "08:00",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Biscuit",
+              "caretaker_name": "Marisol Vega",
+              "preferred_employee": "Marisol Vega"
+            },
+            {
+              "type": "feeding",
+              "description": "Chicken & rice bowl",
+              "date": "2026-08-03",
+              "time": "12:00",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Biscuit",
+              "caretaker_name": "Grace Lin",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Luna",
+          "breed": "Husky",
+          "allergies": [],
+          "notes": "Reactive to other dogs \u2014 walk solo.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Solo walk, quiet route",
+              "date": "2026-08-03",
+              "time": "08:30",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Luna",
+              "caretaker_name": "Marisol Vega",
+              "preferred_employee": "Marisol Vega"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Nguyen Family",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Mochi",
+          "breed": "Shiba Inu",
+          "allergies": [
+            "beef"
+          ],
+          "notes": "Escape artist; double-check the gate.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Loop around the park",
+              "date": "2026-08-03",
+              "time": "09:00",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Mochi",
+              "caretaker_name": "Marisol Vega",
+              "preferred_employee": "Marisol Vega"
+            }
+          ]
+        },
+        {
+          "name": "Peanut",
+          "breed": "Dachshund",
+          "allergies": [],
+          "notes": "Senior, diabetic \u2014 insulin must be on time.",
+          "activities": [
+            {
+              "type": "medication",
+              "description": "Insulin shot (morning)",
+              "date": "2026-08-03",
+              "time": "07:00",
+              "frequency": "one-time",
+              "duration_minutes": 10,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Peanut",
+              "caretaker_name": "Rosa Delgado",
+              "preferred_employee": ""
+            },
+            {
+              "type": "feeding",
+              "description": "Prescription kibble",
+              "date": "2026-08-03",
+              "time": "07:30",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Peanut",
+              "caretaker_name": "Marisol Vega",
+              "preferred_employee": ""
+            },
+            {
+              "type": "medication",
+              "description": "Insulin shot (evening)",
+              "date": "2026-08-03",
+              "time": "17:00",
+              "frequency": "one-time",
+              "duration_minutes": 10,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Peanut",
+              "caretaker_name": "Rosa Delgado",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jess Parker",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Ziggy",
+          "breed": "Border Collie",
+          "allergies": [],
+          "notes": "Needs a job to do or he invents one.",
+          "activities": [
+            {
+              "type": "training",
+              "description": "Agility drills",
+              "date": "2026-08-03",
+              "time": "09:30",
+              "frequency": "one-time",
+              "duration_minutes": 45,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Ziggy",
+              "caretaker_name": "Marisol Vega",
+              "preferred_employee": "Jordan Blake"
+            }
+          ]
+        },
+        {
+          "name": "Clementine",
+          "breed": "Persian cat",
+          "allergies": [],
+          "notes": "Matted coat behind ears; gentle brushing.",
+          "activities": [
+            {
+              "type": "grooming",
+              "description": "De-matting session",
+              "date": "2026-08-03",
+              "time": "09:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Clementine",
+              "caretaker_name": "Priya Nair",
+              "preferred_employee": "Sam Okafor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Omar Haddad",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Waffles",
+          "breed": "Corgi",
+          "allergies": [
+            "dairy"
+          ],
+          "notes": "Sheds like a blizzard in summer.",
+          "activities": [
+            {
+              "type": "grooming",
+              "description": "De-shedding treatment",
+              "date": "2026-08-03",
+              "time": "11:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Waffles",
+              "caretaker_name": "Priya Nair",
+              "preferred_employee": "Sam Okafor"
+            }
+          ]
+        },
+        {
+          "name": "Onyx",
+          "breed": "Great Dane",
+          "allergies": [],
+          "notes": "Post-op knee \u2014 no stairs, short leash only.",
+          "activities": [
+            {
+              "type": "vet",
+              "description": "Post-surgery recheck",
+              "date": "2026-08-03",
+              "time": "10:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Onyx",
+              "caretaker_name": "Dev Chen",
+              "preferred_employee": ""
+            },
+            {
+              "type": "medication",
+              "description": "Pain meds with food",
+              "date": "2026-08-03",
+              "time": "14:00",
+              "frequency": "one-time",
+              "duration_minutes": 10,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Onyx",
+              "caretaker_name": "Dev Chen",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tina Brooks",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Pippa",
+          "breed": "Standard Poodle",
+          "allergies": [],
+          "notes": "Show cut \u2014 owner is very particular.",
+          "activities": [
+            {
+              "type": "grooming",
+              "description": "Full trim and bath",
+              "date": "2026-08-03",
+              "time": "10:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Pippa",
+              "caretaker_name": "Priya Nair",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Tank",
+          "breed": "English Bulldog",
+          "allergies": [],
+          "notes": "Overheats fast \u2014 walks before 9am only.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Early shaded walk",
+              "date": "2026-08-03",
+              "time": "07:00",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Tank",
+              "caretaker_name": "Felix Marsh",
+              "preferred_employee": ""
+            },
+            {
+              "type": "feeding",
+              "description": "Breakfast, slow-feeder bowl",
+              "date": "2026-08-03",
+              "time": "08:00",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Tank",
+              "caretaker_name": "Grace Lin",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ravi Patel",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Nori",
+          "breed": "Domestic shorthair",
+          "allergies": [
+            "chicken"
+          ],
+          "notes": "Hides under furniture; move slowly.",
+          "activities": [
+            {
+              "type": "enrichment",
+              "description": "Puzzle feeder session",
+              "date": "2026-08-03",
+              "time": "11:00",
+              "frequency": "one-time",
+              "duration_minutes": 25,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Nori",
+              "caretaker_name": "Jordan Blake",
+              "preferred_employee": ""
+            },
+            {
+              "type": "feeding",
+              "description": "Tuna & chicken mix",
+              "date": "2026-08-03",
+              "time": "12:30",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Nori",
+              "caretaker_name": "Grace Lin",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Bruno",
+          "breed": "German Shepherd",
+          "allergies": [],
+          "notes": "Working on leash manners.",
+          "activities": [
+            {
+              "type": "training",
+              "description": "Leash manners session",
+              "date": "2026-08-03",
+              "time": "13:00",
+              "frequency": "one-time",
+              "duration_minutes": 45,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Bruno",
+              "caretaker_name": "Nia Thompson",
+              "preferred_employee": "Nia Thompson"
+            },
+            {
+              "type": "walk",
+              "description": "Cooldown walk after training",
+              "date": "2026-08-03",
+              "time": "15:00",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Bruno",
+              "caretaker_name": "Nia Thompson",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Kim Household",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Daisy",
+          "breed": "Labrador puppy",
+          "allergies": [],
+          "notes": "Chews everything below knee height.",
+          "activities": [
+            {
+              "type": "enrichment",
+              "description": "Chew-toy rotation & play",
+              "date": "2026-08-03",
+              "time": "10:30",
+              "frequency": "one-time",
+              "duration_minutes": 25,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Daisy",
+              "caretaker_name": "Jordan Blake",
+              "preferred_employee": ""
+            },
+            {
+              "type": "feeding",
+              "description": "Puppy lunch",
+              "date": "2026-08-03",
+              "time": "11:30",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Daisy",
+              "caretaker_name": "Felix Marsh",
+              "preferred_employee": ""
+            },
+            {
+              "type": "walk",
+              "description": "Short sniffy walk",
+              "date": "2026-08-03",
+              "time": "14:00",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Daisy",
+              "caretaker_name": "Jordan Blake",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Salem",
+          "breed": "Black cat",
+          "allergies": [],
+          "notes": "Thyroid meds hidden in a treat, or no deal.",
+          "activities": [
+            {
+              "type": "medication",
+              "description": "Thyroid pill (hide in treat)",
+              "date": "2026-08-03",
+              "time": "08:30",
+              "frequency": "one-time",
+              "duration_minutes": 10,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Salem",
+              "caretaker_name": "Dev Chen",
+              "preferred_employee": "Dev Chen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ana Flores",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Hazel",
+          "breed": "Cavalier King Charles",
+          "allergies": [],
+          "notes": "Separation anxiety; loves the daycare van.",
+          "activities": [
+            {
+              "type": "pickup",
+              "description": "Daycare pickup",
+              "date": "2026-08-03",
+              "time": "17:00",
+              "frequency": "one-time",
+              "duration_minutes": 20,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Hazel",
+              "caretaker_name": "Jordan Blake",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Rocky",
+          "breed": "Boxer",
+          "allergies": [
+            "grain"
+          ],
+          "notes": "Ear infection follow-up this week.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Morning walk",
+              "date": "2026-08-03",
+              "time": "08:15",
+              "frequency": "one-time",
+              "duration_minutes": 30,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Rocky",
+              "caretaker_name": "Rosa Delgado",
+              "preferred_employee": ""
+            },
+            {
+              "type": "vet",
+              "description": "Ear infection follow-up",
+              "date": "2026-08-03",
+              "time": "11:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Rocky",
+              "caretaker_name": "Dev Chen",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Marcus Webb",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Miso",
+          "breed": "Siamese",
+          "allergies": [],
+          "notes": "Senior, kidney diet, grazer \u2014 don't rush meals.",
+          "activities": [
+            {
+              "type": "feeding",
+              "description": "Renal-diet breakfast",
+              "date": "2026-08-03",
+              "time": "09:00",
+              "frequency": "one-time",
+              "duration_minutes": 20,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Miso",
+              "caretaker_name": "Grace Lin",
+              "preferred_employee": ""
+            },
+            {
+              "type": "medication",
+              "description": "Kidney support dose",
+              "date": "2026-08-03",
+              "time": "09:20",
+              "frequency": "one-time",
+              "duration_minutes": 10,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Miso",
+              "caretaker_name": "Rosa Delgado",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Poppy",
+          "breed": "Holland Lop rabbit",
+          "allergies": [],
+          "notes": "Nails only \u2014 no clippers near the ears.",
+          "activities": [
+            {
+              "type": "grooming",
+              "description": "Nail trim",
+              "date": "2026-08-03",
+              "time": "12:00",
+              "frequency": "one-time",
+              "duration_minutes": 20,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Poppy",
+              "caretaker_name": "Priya Nair",
+              "preferred_employee": "Priya Nair"
+            },
+            {
+              "type": "enrichment",
+              "description": "Forage box time",
+              "date": "2026-08-03",
+              "time": "12:30",
+              "frequency": "one-time",
+              "duration_minutes": 25,
+              "priority": 4,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Poppy",
+              "caretaker_name": "Jordan Blake",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Elaine Chu",
+      "contact_info": "on file",
+      "payment_info": "on file",
+      "pets": [
+        {
+          "name": "Duke",
+          "breed": "Rottweiler",
+          "allergies": [],
+          "notes": "Strong puller \u2014 experienced walker only.",
+          "activities": [
+            {
+              "type": "walk",
+              "description": "Structured walk, head halter",
+              "date": "2026-08-03",
+              "time": "09:00",
+              "frequency": "one-time",
+              "duration_minutes": 45,
+              "priority": 2,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Duke",
+              "caretaker_name": "Nia Thompson",
+              "preferred_employee": ""
+            },
+            {
+              "type": "training",
+              "description": "Impulse-control drills",
+              "date": "2026-08-03",
+              "time": "16:00",
+              "frequency": "one-time",
+              "duration_minutes": 45,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Duke",
+              "caretaker_name": "Nia Thompson",
+              "preferred_employee": ""
+            }
+          ]
+        },
+        {
+          "name": "Cleo",
+          "breed": "Calico",
+          "allergies": [
+            "fish"
+          ],
+          "notes": "Carrier lives by the door \u2014 she knows what it means.",
+          "activities": [
+            {
+              "type": "vet",
+              "description": "Annual vaccines",
+              "date": "2026-08-03",
+              "time": "09:00",
+              "frequency": "one-time",
+              "duration_minutes": 60,
+              "priority": 1,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Cleo",
+              "caretaker_name": "Dev Chen",
+              "preferred_employee": ""
+            },
+            {
+              "type": "feeding",
+              "description": "Late breakfast",
+              "date": "2026-08-03",
+              "time": "10:00",
+              "frequency": "one-time",
+              "duration_minutes": 15,
+              "priority": 3,
+              "status": "pending",
+              "is_complete": false,
+              "pet_name": "Cleo",
+              "caretaker_name": "Felix Marsh",
+              "preferred_employee": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "employees": [
+    {
+      "name": "Marisol Vega",
+      "role": "Lead handler",
+      "contact_info": "",
+      "skills": [
+        "walk",
+        "enrichment",
+        "training",
+        "pickup",
+        "feeding"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "07:00",
+            "15:00"
+          ]
+        ],
+        "tue": [
+          [
+            "07:00",
+            "15:00"
+          ]
+        ],
+        "wed": [
+          [
+            "07:00",
+            "15:00"
+          ]
+        ],
+        "thu": [
+          [
+            "07:00",
+            "15:00"
+          ]
+        ],
+        "fri": [
+          [
+            "07:00",
+            "15:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Sam Okafor",
+      "role": "Groomer",
+      "contact_info": "",
+      "skills": [
+        "grooming",
+        "feeding"
+      ],
+      "shifts": {
+        "tue": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Priya Nair",
+      "role": "Groomer & trainer",
+      "contact_info": "",
+      "skills": [
+        "grooming",
+        "training",
+        "enrichment"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "08:00",
+            "14:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "14:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "14:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Dev Chen",
+      "role": "Vet runner",
+      "contact_info": "",
+      "skills": [
+        "vet",
+        "medication",
+        "pickup",
+        "feeding"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Rosa Delgado",
+      "role": "Medication tech",
+      "contact_info": "",
+      "skills": [
+        "medication",
+        "feeding",
+        "walk"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "06:30",
+            "10:00"
+          ],
+          [
+            "16:00",
+            "20:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Jordan Blake",
+      "role": "Dog walker",
+      "contact_info": "",
+      "skills": [
+        "walk",
+        "enrichment",
+        "pickup"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tue": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "wed": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "thu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "fri": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sun": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Aiden Brooks",
+      "role": "Weekend walker",
+      "contact_info": "",
+      "skills": [
+        "walk",
+        "feeding"
+      ],
+      "shifts": {
+        "sat": [
+          [
+            "07:00",
+            "19:00"
+          ]
+        ],
+        "sun": [
+          [
+            "07:00",
+            "19:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "18:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Nia Thompson",
+      "role": "Trainer",
+      "contact_info": "",
+      "skills": [
+        "training",
+        "enrichment",
+        "walk"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Felix Marsh",
+      "role": "Daycare driver",
+      "contact_info": "",
+      "skills": [
+        "pickup",
+        "walk",
+        "feeding"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "tue": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "wed": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "thu": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "fri": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "sat": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ],
+        "sun": [
+          [
+            "07:00",
+            "12:00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Grace Lin",
+      "role": "Floater",
+      "contact_info": "",
+      "skills": [
+        "feeding",
+        "enrichment",
+        "pickup",
+        "other"
+      ],
+      "shifts": {
+        "mon": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ]
+      }
+    }
+  ],
+  "request_queue": [],
+  "last_build": {
+    "date": "2026-08-03",
+    "entries": [
+      {
+        "activity": {
+          "type": "medication",
+          "description": "Insulin shot (morning)",
+          "date": "2026-08-03",
+          "time": "07:00",
+          "frequency": "one-time",
+          "duration_minutes": 10,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Peanut",
+          "caretaker_name": "Rosa Delgado",
+          "preferred_employee": ""
+        },
+        "employee_name": "Rosa Delgado",
+        "scheduled_time": "07:00",
+        "original_time": "07:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Rosa Delgado handles medication and can start at 07:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Early shaded walk",
+          "date": "2026-08-03",
+          "time": "07:00",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Tank",
+          "caretaker_name": "Felix Marsh",
+          "preferred_employee": ""
+        },
+        "employee_name": "Felix Marsh",
+        "scheduled_time": "07:00",
+        "original_time": "07:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Felix Marsh handles walk and can start at 07:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Prescription kibble",
+          "date": "2026-08-03",
+          "time": "07:30",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Peanut",
+          "caretaker_name": "Marisol Vega",
+          "preferred_employee": ""
+        },
+        "employee_name": "Marisol Vega",
+        "scheduled_time": "07:30",
+        "original_time": "07:30",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Marisol Vega handles feeding and can start at 07:30."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Morning neighborhood walk",
+          "date": "2026-08-03",
+          "time": "08:00",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Biscuit",
+          "caretaker_name": "Marisol Vega",
+          "preferred_employee": "Marisol Vega"
+        },
+        "employee_name": "Marisol Vega",
+        "scheduled_time": "08:00",
+        "original_time": "08:00",
+        "was_moved": false,
+        "preference_honored": true,
+        "reason": "Marisol Vega was requested by the owner and is free at 08:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Breakfast, slow-feeder bowl",
+          "date": "2026-08-03",
+          "time": "08:00",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Tank",
+          "caretaker_name": "Grace Lin",
+          "preferred_employee": ""
+        },
+        "employee_name": "Grace Lin",
+        "scheduled_time": "08:00",
+        "original_time": "08:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Grace Lin handles feeding and can start at 08:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Morning walk",
+          "date": "2026-08-03",
+          "time": "08:15",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Rocky",
+          "caretaker_name": "Rosa Delgado",
+          "preferred_employee": ""
+        },
+        "employee_name": "Rosa Delgado",
+        "scheduled_time": "08:15",
+        "original_time": "08:15",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Rosa Delgado handles walk and can start at 08:15."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Solo walk, quiet route",
+          "date": "2026-08-03",
+          "time": "08:30",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Luna",
+          "caretaker_name": "Marisol Vega",
+          "preferred_employee": "Marisol Vega"
+        },
+        "employee_name": "Marisol Vega",
+        "scheduled_time": "08:30",
+        "original_time": "08:00",
+        "was_moved": true,
+        "preference_honored": true,
+        "reason": "Marisol Vega was requested by the owner; their next opening is 08:30 (asked for 08:00)."
+      },
+      {
+        "activity": {
+          "type": "medication",
+          "description": "Thyroid pill (hide in treat)",
+          "date": "2026-08-03",
+          "time": "08:30",
+          "frequency": "one-time",
+          "duration_minutes": 10,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Salem",
+          "caretaker_name": "Dev Chen",
+          "preferred_employee": "Dev Chen"
+        },
+        "employee_name": "Dev Chen",
+        "scheduled_time": "08:30",
+        "original_time": "08:30",
+        "was_moved": false,
+        "preference_honored": true,
+        "reason": "Dev Chen was requested by the owner and is free at 08:30."
+      },
+      {
+        "activity": {
+          "type": "vet",
+          "description": "Annual vaccines",
+          "date": "2026-08-03",
+          "time": "09:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Cleo",
+          "caretaker_name": "Dev Chen",
+          "preferred_employee": ""
+        },
+        "employee_name": "Dev Chen",
+        "scheduled_time": "09:00",
+        "original_time": "09:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Dev Chen handles vet and can start at 09:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Loop around the park",
+          "date": "2026-08-03",
+          "time": "09:00",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Mochi",
+          "caretaker_name": "Marisol Vega",
+          "preferred_employee": "Marisol Vega"
+        },
+        "employee_name": "Marisol Vega",
+        "scheduled_time": "09:00",
+        "original_time": "08:00",
+        "was_moved": true,
+        "preference_honored": true,
+        "reason": "Marisol Vega was requested by the owner; their next opening is 09:00 (asked for 08:00)."
+      },
+      {
+        "activity": {
+          "type": "grooming",
+          "description": "De-matting session",
+          "date": "2026-08-03",
+          "time": "09:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Clementine",
+          "caretaker_name": "Priya Nair",
+          "preferred_employee": "Sam Okafor"
+        },
+        "employee_name": "Priya Nair",
+        "scheduled_time": "09:00",
+        "original_time": "09:00",
+        "was_moved": false,
+        "preference_honored": false,
+        "reason": "Sam Okafor was requested but has no opening after 09:00 \u2014 Priya Nair handles grooming and can start at 09:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Structured walk, head halter",
+          "date": "2026-08-03",
+          "time": "09:00",
+          "frequency": "one-time",
+          "duration_minutes": 45,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Duke",
+          "caretaker_name": "Nia Thompson",
+          "preferred_employee": ""
+        },
+        "employee_name": "Nia Thompson",
+        "scheduled_time": "09:00",
+        "original_time": "09:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Nia Thompson handles walk and can start at 09:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Renal-diet breakfast",
+          "date": "2026-08-03",
+          "time": "09:00",
+          "frequency": "one-time",
+          "duration_minutes": 20,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Miso",
+          "caretaker_name": "Grace Lin",
+          "preferred_employee": ""
+        },
+        "employee_name": "Grace Lin",
+        "scheduled_time": "09:00",
+        "original_time": "09:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Grace Lin handles feeding and can start at 09:00."
+      },
+      {
+        "activity": {
+          "type": "medication",
+          "description": "Kidney support dose",
+          "date": "2026-08-03",
+          "time": "09:20",
+          "frequency": "one-time",
+          "duration_minutes": 10,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Miso",
+          "caretaker_name": "Rosa Delgado",
+          "preferred_employee": ""
+        },
+        "employee_name": "Rosa Delgado",
+        "scheduled_time": "09:20",
+        "original_time": "09:15",
+        "was_moved": true,
+        "preference_honored": null,
+        "reason": "Rosa Delgado handles medication and can start at 09:20 (requested 09:15 wasn't open)."
+      },
+      {
+        "activity": {
+          "type": "training",
+          "description": "Agility drills",
+          "date": "2026-08-03",
+          "time": "09:30",
+          "frequency": "one-time",
+          "duration_minutes": 45,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Ziggy",
+          "caretaker_name": "Marisol Vega",
+          "preferred_employee": "Jordan Blake"
+        },
+        "employee_name": "Marisol Vega",
+        "scheduled_time": "09:30",
+        "original_time": "09:30",
+        "was_moved": false,
+        "preference_honored": false,
+        "reason": "Jordan Blake was requested but doesn't handle training tasks \u2014 Marisol Vega handles training and can start at 09:30."
+      },
+      {
+        "activity": {
+          "type": "vet",
+          "description": "Post-surgery recheck",
+          "date": "2026-08-03",
+          "time": "10:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Onyx",
+          "caretaker_name": "Dev Chen",
+          "preferred_employee": ""
+        },
+        "employee_name": "Dev Chen",
+        "scheduled_time": "10:00",
+        "original_time": "10:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Dev Chen handles vet and can start at 10:00."
+      },
+      {
+        "activity": {
+          "type": "grooming",
+          "description": "Full trim and bath",
+          "date": "2026-08-03",
+          "time": "10:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Pippa",
+          "caretaker_name": "Priya Nair",
+          "preferred_employee": ""
+        },
+        "employee_name": "Priya Nair",
+        "scheduled_time": "10:00",
+        "original_time": "10:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Priya Nair handles grooming and can start at 10:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Late breakfast",
+          "date": "2026-08-03",
+          "time": "10:00",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Cleo",
+          "caretaker_name": "Felix Marsh",
+          "preferred_employee": ""
+        },
+        "employee_name": "Felix Marsh",
+        "scheduled_time": "10:00",
+        "original_time": "10:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Felix Marsh handles feeding and can start at 10:00."
+      },
+      {
+        "activity": {
+          "type": "enrichment",
+          "description": "Chew-toy rotation & play",
+          "date": "2026-08-03",
+          "time": "10:30",
+          "frequency": "one-time",
+          "duration_minutes": 25,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Daisy",
+          "caretaker_name": "Jordan Blake",
+          "preferred_employee": ""
+        },
+        "employee_name": "Jordan Blake",
+        "scheduled_time": "10:30",
+        "original_time": "10:30",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Jordan Blake handles enrichment and can start at 10:30."
+      },
+      {
+        "activity": {
+          "type": "vet",
+          "description": "Ear infection follow-up",
+          "date": "2026-08-03",
+          "time": "11:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Rocky",
+          "caretaker_name": "Dev Chen",
+          "preferred_employee": ""
+        },
+        "employee_name": "Dev Chen",
+        "scheduled_time": "11:00",
+        "original_time": "11:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Dev Chen handles vet and can start at 11:00."
+      },
+      {
+        "activity": {
+          "type": "grooming",
+          "description": "De-shedding treatment",
+          "date": "2026-08-03",
+          "time": "11:00",
+          "frequency": "one-time",
+          "duration_minutes": 60,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Waffles",
+          "caretaker_name": "Priya Nair",
+          "preferred_employee": "Sam Okafor"
+        },
+        "employee_name": "Priya Nair",
+        "scheduled_time": "11:00",
+        "original_time": "09:30",
+        "was_moved": true,
+        "preference_honored": false,
+        "reason": "Sam Okafor was requested but has no opening after 09:30 \u2014 Priya Nair handles grooming and can start at 11:00 (requested 09:30 wasn't open)."
+      },
+      {
+        "activity": {
+          "type": "enrichment",
+          "description": "Puzzle feeder session",
+          "date": "2026-08-03",
+          "time": "11:00",
+          "frequency": "one-time",
+          "duration_minutes": 25,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Nori",
+          "caretaker_name": "Jordan Blake",
+          "preferred_employee": ""
+        },
+        "employee_name": "Jordan Blake",
+        "scheduled_time": "11:00",
+        "original_time": "11:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Jordan Blake handles enrichment and can start at 11:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Puppy lunch",
+          "date": "2026-08-03",
+          "time": "11:30",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Daisy",
+          "caretaker_name": "Felix Marsh",
+          "preferred_employee": ""
+        },
+        "employee_name": "Felix Marsh",
+        "scheduled_time": "11:30",
+        "original_time": "11:30",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Felix Marsh handles feeding and can start at 11:30."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Chicken & rice bowl",
+          "date": "2026-08-03",
+          "time": "12:00",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Biscuit",
+          "caretaker_name": "Grace Lin",
+          "preferred_employee": ""
+        },
+        "employee_name": "Grace Lin",
+        "scheduled_time": "12:00",
+        "original_time": "12:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Grace Lin handles feeding and can start at 12:00."
+      },
+      {
+        "activity": {
+          "type": "grooming",
+          "description": "Nail trim",
+          "date": "2026-08-03",
+          "time": "12:00",
+          "frequency": "one-time",
+          "duration_minutes": 20,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Poppy",
+          "caretaker_name": "Priya Nair",
+          "preferred_employee": "Priya Nair"
+        },
+        "employee_name": "Priya Nair",
+        "scheduled_time": "12:00",
+        "original_time": "12:00",
+        "was_moved": false,
+        "preference_honored": true,
+        "reason": "Priya Nair was requested by the owner and is free at 12:00."
+      },
+      {
+        "activity": {
+          "type": "feeding",
+          "description": "Tuna & chicken mix",
+          "date": "2026-08-03",
+          "time": "12:30",
+          "frequency": "one-time",
+          "duration_minutes": 15,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Nori",
+          "caretaker_name": "Grace Lin",
+          "preferred_employee": ""
+        },
+        "employee_name": "Grace Lin",
+        "scheduled_time": "12:30",
+        "original_time": "12:30",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Grace Lin handles feeding and can start at 12:30."
+      },
+      {
+        "activity": {
+          "type": "enrichment",
+          "description": "Forage box time",
+          "date": "2026-08-03",
+          "time": "12:30",
+          "frequency": "one-time",
+          "duration_minutes": 25,
+          "priority": 4,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Poppy",
+          "caretaker_name": "Jordan Blake",
+          "preferred_employee": ""
+        },
+        "employee_name": "Jordan Blake",
+        "scheduled_time": "12:30",
+        "original_time": "12:30",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Jordan Blake handles enrichment and can start at 12:30."
+      },
+      {
+        "activity": {
+          "type": "training",
+          "description": "Leash manners session",
+          "date": "2026-08-03",
+          "time": "13:00",
+          "frequency": "one-time",
+          "duration_minutes": 45,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Bruno",
+          "caretaker_name": "Nia Thompson",
+          "preferred_employee": "Nia Thompson"
+        },
+        "employee_name": "Nia Thompson",
+        "scheduled_time": "13:00",
+        "original_time": "13:00",
+        "was_moved": false,
+        "preference_honored": true,
+        "reason": "Nia Thompson was requested by the owner and is free at 13:00."
+      },
+      {
+        "activity": {
+          "type": "medication",
+          "description": "Pain meds with food",
+          "date": "2026-08-03",
+          "time": "14:00",
+          "frequency": "one-time",
+          "duration_minutes": 10,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Onyx",
+          "caretaker_name": "Dev Chen",
+          "preferred_employee": ""
+        },
+        "employee_name": "Dev Chen",
+        "scheduled_time": "14:00",
+        "original_time": "14:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Dev Chen handles medication and can start at 14:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Short sniffy walk",
+          "date": "2026-08-03",
+          "time": "14:00",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Daisy",
+          "caretaker_name": "Jordan Blake",
+          "preferred_employee": ""
+        },
+        "employee_name": "Jordan Blake",
+        "scheduled_time": "14:00",
+        "original_time": "14:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Jordan Blake handles walk and can start at 14:00."
+      },
+      {
+        "activity": {
+          "type": "walk",
+          "description": "Cooldown walk after training",
+          "date": "2026-08-03",
+          "time": "15:00",
+          "frequency": "one-time",
+          "duration_minutes": 30,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Bruno",
+          "caretaker_name": "Nia Thompson",
+          "preferred_employee": ""
+        },
+        "employee_name": "Nia Thompson",
+        "scheduled_time": "15:00",
+        "original_time": "15:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Nia Thompson handles walk and can start at 15:00."
+      },
+      {
+        "activity": {
+          "type": "training",
+          "description": "Impulse-control drills",
+          "date": "2026-08-03",
+          "time": "16:00",
+          "frequency": "one-time",
+          "duration_minutes": 45,
+          "priority": 3,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Duke",
+          "caretaker_name": "Nia Thompson",
+          "preferred_employee": ""
+        },
+        "employee_name": "Nia Thompson",
+        "scheduled_time": "16:00",
+        "original_time": "16:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Nia Thompson handles training and can start at 16:00."
+      },
+      {
+        "activity": {
+          "type": "medication",
+          "description": "Insulin shot (evening)",
+          "date": "2026-08-03",
+          "time": "17:00",
+          "frequency": "one-time",
+          "duration_minutes": 10,
+          "priority": 1,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Peanut",
+          "caretaker_name": "Rosa Delgado",
+          "preferred_employee": ""
+        },
+        "employee_name": "Rosa Delgado",
+        "scheduled_time": "17:00",
+        "original_time": "17:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Rosa Delgado handles medication and can start at 17:00."
+      },
+      {
+        "activity": {
+          "type": "pickup",
+          "description": "Daycare pickup",
+          "date": "2026-08-03",
+          "time": "17:00",
+          "frequency": "one-time",
+          "duration_minutes": 20,
+          "priority": 2,
+          "status": "pending",
+          "is_complete": false,
+          "pet_name": "Hazel",
+          "caretaker_name": "Jordan Blake",
+          "preferred_employee": ""
+        },
+        "employee_name": "Jordan Blake",
+        "scheduled_time": "17:00",
+        "original_time": "17:00",
+        "was_moved": false,
+        "preference_honored": null,
+        "reason": "Jordan Blake handles pickup and can start at 17:00."
+      }
+    ]
+  }
+}

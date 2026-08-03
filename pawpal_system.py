@@ -25,7 +25,7 @@ helpers below convert to/from integer minutes so the scheduling math is simple.
 from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 
 def time_to_minutes(hhmm: str) -> int:
@@ -41,6 +41,36 @@ def minutes_to_time(total_minutes: int) -> str:
     """
     total_minutes %= 24 * 60
     return f"{total_minutes // 60:02d}:{total_minutes % 60:02d}"
+
+
+# Weekday keys used by Employee.shifts — index matches datetime.weekday().
+WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+# The service types the business offers. The UI builds its dropdowns from this
+# list and Employee.skills is a subset of it.
+TASK_TYPES = [
+    "walk", "feeding", "medication", "grooming", "vet",
+    "pickup", "enrichment", "training", "other",
+]
+
+# Default length in minutes for each task type, used when the intake form
+# doesn't override the duration.
+DEFAULT_DURATIONS = {
+    "walk": 30,
+    "feeding": 15,
+    "medication": 10,
+    "grooming": 60,
+    "vet": 60,
+    "pickup": 20,
+    "enrichment": 25,
+    "training": 45,
+    "other": 30,
+}
+
+
+def weekday_key(date: str) -> str:
+    """Return the 'mon'…'sun' key for a 'YYYY-MM-DD' date string."""
+    return WEEKDAY_KEYS[datetime.strptime(date, "%Y-%m-%d").weekday()]
 
 
 @dataclass
@@ -62,7 +92,8 @@ class Activity:
     status: str = "pending"
     is_complete: bool = False
     pet_name: str = ""
-    caretaker_name: str = ""
+    caretaker_name: str = ""         # employee/caretaker the task is assigned to
+    preferred_employee: str = ""     # staffer the owner asked for, if any
 
     def mark_complete(self) -> None:
         """Mark this activity as done and update its status string."""
@@ -272,6 +303,99 @@ class Caretaker:
 
 
 @dataclass
+class Employee:
+    """A staff member with a weekly shift pattern, a skill set, and bookings.
+
+    ``shifts`` maps weekday keys ('mon'…'sun') to a list of ('HH:MM', 'HH:MM')
+    windows, so split shifts (e.g. a morning and an evening block) are
+    supported. ``skills`` is the subset of TASK_TYPES this person handles.
+    ``assignments`` holds the activities the staffing engine has booked them
+    for; it is the source of truth for "is this person free at 10:15?".
+    """
+    name: str
+    role: str = "Pet care specialist"
+    contact_info: str = ""
+    skills: List[str] = field(default_factory=lambda: list(TASK_TYPES))
+    shifts: Dict[str, List[Tuple[str, str]]] = field(default_factory=dict)
+    assignments: List[Activity] = field(default_factory=list)
+
+    def can_do(self, task_type: str) -> bool:
+        """Return True if this employee is qualified for the given task type."""
+        return task_type in self.skills
+
+    def shift_windows(self, date: str) -> List[Tuple[int, int]]:
+        """Return this date's shift windows as sorted (start, end) minute pairs."""
+        windows = self.shifts.get(weekday_key(date), [])
+        return sorted(
+            (time_to_minutes(start), time_to_minutes(end)) for start, end in windows
+        )
+
+    def shift_label(self, date: str) -> str:
+        """Return a display string like '08:00–16:00' (or 'off') for a date."""
+        windows = self.shifts.get(weekday_key(date), [])
+        if not windows:
+            return "off"
+        return ", ".join(f"{start}–{end}" for start, end in windows)
+
+    def is_working(self, date: str, start_min: int, duration: int) -> bool:
+        """Return True if [start, start+duration) fits inside one shift window."""
+        return any(
+            ws <= start_min and start_min + duration <= we
+            for ws, we in self.shift_windows(date)
+        )
+
+    def busy_intervals(self, date: str) -> List[Tuple[int, int]]:
+        """Return (start, end) minute intervals already booked on a date."""
+        return sorted(
+            (a.start_minutes(), a.end_minutes())
+            for a in self.assignments
+            if a.date == date and not a.is_complete
+        )
+
+    def is_free(self, date: str, start_min: int, duration: int) -> bool:
+        """Return True if on shift and unbooked for the whole interval."""
+        if not self.is_working(date, start_min, duration):
+            return False
+        end = start_min + duration
+        return all(
+            not (busy_start < end and start_min < busy_end)
+            for busy_start, busy_end in self.busy_intervals(date)
+        )
+
+    def next_free_slot(
+        self,
+        date: str,
+        duration: int,
+        after_min: int = 0,
+        extra_busy: List[Tuple[int, int]] = (),
+    ) -> Optional[int]:
+        """Earliest minute ≥ after_min where a task of this length fits, else None.
+
+        Walks each shift window in order, skipping past booked intervals (both
+        the employee's own bookings and any caller-supplied ``extra_busy``
+        blocks, e.g. times when the pet itself is already occupied).
+        """
+        busy = sorted(list(self.busy_intervals(date)) + [tuple(b) for b in extra_busy])
+        for window_start, window_end in self.shift_windows(date):
+            start = max(window_start, after_min)
+            while start + duration <= window_end:
+                clash = next(
+                    (b for b in busy if b[0] < start + duration and start < b[1]),
+                    None,
+                )
+                if clash is None:
+                    return start
+                start = clash[1]  # jump past the blocking interval and retry
+        return None
+
+    def minutes_assigned(self, date: str) -> int:
+        """Total booked minutes on a date — used to balance workload."""
+        return sum(
+            a.duration_minutes for a in self.assignments if a.date == date
+        )
+
+
+@dataclass
 class PlanEntry:
     """One placed task in a computed plan, with the reasoning behind its slot.
 
@@ -290,6 +414,29 @@ class PlanEntry:
 
 
 @dataclass
+class StaffedEntry:
+    """One task placed by the staffing engine: who does it, when, and why.
+
+    Fields:
+        activity: the task that was matched.
+        employee_name: staffer it was assigned to, or None if nobody could take it.
+        scheduled_time: 'HH:MM' start the engine settled on (None if unassigned).
+        original_time: the time the owner originally asked for.
+        was_moved: True if the engine had to shift it off the requested time.
+        preference_honored: True/False when the owner named a staffer,
+            None when they had no preference.
+        reason: a human-readable explanation of the decision.
+    """
+    activity: Activity
+    employee_name: Optional[str]
+    scheduled_time: Optional[str]
+    original_time: str
+    was_moved: bool
+    preference_honored: Optional[bool]
+    reason: str
+
+
+@dataclass
 class Scheduler:
     """Top-level coordinator: owns the owners/caretakers and runs the planning.
 
@@ -300,6 +447,7 @@ class Scheduler:
     """
     owners: List[Owner] = field(default_factory=list)
     caretakers: List[Caretaker] = field(default_factory=list)  # pool used by assign_caretakers
+    employees: List[Employee] = field(default_factory=list)    # staff pool for the staffing engine
 
     def add_owner(self, owner: Owner) -> None:
         """Register an owner with the scheduler, avoiding duplicates."""
@@ -371,10 +519,17 @@ class Scheduler:
 
         Each task is treated as a time interval [start, start + duration). Tasks
         are sorted by start time and swept once; a warning is produced for every
-        pair of overlapping intervals — covering both same-pet double-bookings
-        and different-pet clashes. Because the tasks are sorted, the inner scan
-        stops as soon as a later task starts after the current one ends, keeping
-        this close to O(n log n). Never raises: an empty list means no conflicts.
+        overlapping pair that actually competes for the same resource:
+
+        - the same pet booked in two places at once,
+        - the same staffer booked for two tasks at once, or
+        - two still-unassigned tasks fighting for the same slot.
+
+        Two tasks for different pets handled by different staffers may run in
+        parallel — that's normal for a business with a team — so they are NOT
+        flagged. Because the tasks are sorted, the inner scan stops as soon as
+        a later task starts after the current one ends, keeping this close to
+        O(n log n). Never raises: an empty list means no conflicts.
         """
         tasks = sorted(self.get_tasks_by_date(date), key=lambda t: t.start_minutes())
 
@@ -383,6 +538,10 @@ class Scheduler:
             for later in tasks[i + 1:]:
                 if later.start_minutes() >= current.end_minutes():
                     break  # sorted by start, so nothing after this can overlap `current`
+                same_pet = current.pet_name == later.pet_name
+                same_staff = current.caretaker_name == later.caretaker_name
+                if not (same_pet or same_staff):
+                    continue  # different pets, different staffers → runs in parallel
                 warnings.append(
                     f"⚠️ Conflict on {date}: "
                     f"{current.pet_name} — {current.description} "
@@ -543,6 +702,213 @@ class Scheduler:
             cursor += 1
 
         return assignments
+
+    # ------------------------------------------------------------------
+    # Staffing engine — matches tasks to employees by skill, shift, and
+    # owner preference.
+    # ------------------------------------------------------------------
+
+    def add_employee(self, employee: Employee) -> None:
+        """Register an employee with the scheduler, avoiding duplicates."""
+        if employee not in self.employees:
+            self.employees.append(employee)
+
+    def get_employee(self, name: str) -> Optional[Employee]:
+        """Return the employee with the given name, or None."""
+        return next((e for e in self.employees if e.name == name), None)
+
+    def qualified_employees(self, task_type: str) -> List[Employee]:
+        """Return every employee whose skills cover the given task type."""
+        return [e for e in self.employees if e.can_do(task_type)]
+
+    def available_employees(
+        self, date: str, time: str, duration: int, task_type: str
+    ) -> List[Employee]:
+        """Return employees qualified for the task AND free at exactly this time."""
+        start = time_to_minutes(time)
+        return [
+            e for e in self.qualified_employees(task_type)
+            if e.is_free(date, start, duration)
+        ]
+
+    def suggest_options(
+        self,
+        date: str,
+        task_type: str,
+        duration: int,
+        after: str = "08:00",
+        limit: int = 5,
+    ) -> List[Tuple[Employee, str]]:
+        """Suggest (employee, earliest 'HH:MM') openings for a prospective task.
+
+        Used live during intake: for each qualified staffer, find their next
+        opening at or after `after`, then rank by earliest slot (ties go to
+        whoever has the lighter workload). Employees who are off or fully
+        booked simply don't appear.
+        """
+        options: List[Tuple[Employee, str]] = []
+        after_min = time_to_minutes(after)
+        for employee in self.qualified_employees(task_type):
+            slot = employee.next_free_slot(date, duration, after_min)
+            if slot is not None:
+                options.append((employee, minutes_to_time(slot)))
+        options.sort(
+            key=lambda pair: (
+                time_to_minutes(pair[1]),
+                pair[0].minutes_assigned(date),
+                pair[0].name,
+            )
+        )
+        return options[:limit]
+
+    def build_staffed_schedule(self, date: str) -> List[StaffedEntry]:
+        """Assign every pending task on a date to a staffer and a start time.
+
+        The engine rebuilds the whole day from scratch (existing assignments
+        for the date are cleared first, so re-running never double-books).
+        Tasks are handled highest-priority first; for each one it:
+
+        1. Tries the owner's preferred staffer, if named and qualified —
+           at the requested time, or their next opening that day.
+        2. Otherwise considers every qualified staffer and picks whoever can
+           start the task earliest (ties go to the least-loaded person).
+        3. Never books a pet in two places at once — the pet's already-placed
+           tasks are treated as busy blocks for every candidate staffer.
+        4. If nobody qualified has an opening, the task is returned unassigned
+           with an explanation, so a human can resolve it.
+
+        Returns StaffedEntry objects sorted by scheduled time (unassigned
+        tasks last), each carrying the reasoning behind the decision.
+        """
+        # Wipe this date's bookings so re-running is idempotent.
+        for employee in self.employees:
+            employee.assignments = [
+                a for a in employee.assignments if a.date != date
+            ]
+        tasks = [t for t in self.get_tasks_by_date(date) if not t.is_complete]
+        for task in tasks:
+            task.caretaker_name = ""
+
+        tasks.sort(key=lambda t: (t.priority, t.start_minutes(), t.pet_name))
+
+        pet_busy: Dict[str, List[Tuple[int, int]]] = {}
+        entries: List[StaffedEntry] = []
+
+        for task in tasks:
+            duration = task.duration_minutes
+            requested = task.start_minutes()
+            original_time = task.time
+            blocked = list(pet_busy.get(task.pet_name, []))
+
+            preferred = (
+                self.get_employee(task.preferred_employee)
+                if task.preferred_employee else None
+            )
+            preference_honored: Optional[bool] = None if preferred is None else False
+
+            notes: List[str] = []
+            choice: Optional[Employee] = None
+            start: Optional[int] = None
+
+            # Step 1 — honor the owner's preference when possible.
+            if preferred is not None:
+                if not preferred.can_do(task.type):
+                    notes.append(
+                        f"{preferred.name} was requested but doesn't handle "
+                        f"{task.type} tasks"
+                    )
+                else:
+                    slot = preferred.next_free_slot(date, duration, requested, blocked)
+                    if slot is None:
+                        notes.append(
+                            f"{preferred.name} was requested but has no opening "
+                            f"after {original_time}"
+                        )
+                    else:
+                        choice, start = preferred, slot
+                        preference_honored = True
+
+            # Step 2 — otherwise, earliest opening among qualified staff.
+            if choice is None:
+                best_key = None
+                for employee in self.qualified_employees(task.type):
+                    slot = employee.next_free_slot(date, duration, requested, blocked)
+                    if slot is None:
+                        continue
+                    key = (slot, employee.minutes_assigned(date), employee.name)
+                    if best_key is None or key < best_key:
+                        best_key, choice, start = key, employee, slot
+
+            # Step 4 — nobody can take it: report, don't guess.
+            if choice is None or start is None:
+                fallback = (
+                    f"No one on staff who handles {task.type} has an opening "
+                    f"on {date}."
+                )
+                entries.append(
+                    StaffedEntry(
+                        activity=task,
+                        employee_name=None,
+                        scheduled_time=None,
+                        original_time=original_time,
+                        was_moved=False,
+                        preference_honored=preference_honored,
+                        reason="; ".join(notes) + (" — " if notes else "") + fallback,
+                    )
+                )
+                continue
+
+            # Commit the booking.
+            scheduled = minutes_to_time(start)
+            was_moved = start != requested
+            task.change_time(scheduled)
+            task.caretaker_name = choice.name
+            choice.assignments.append(task)
+            pet_busy.setdefault(task.pet_name, []).append((start, start + duration))
+
+            if preference_honored:
+                if was_moved:
+                    reason = (
+                        f"{choice.name} was requested by the owner; their next "
+                        f"opening is {scheduled} (asked for {original_time})."
+                    )
+                else:
+                    reason = (
+                        f"{choice.name} was requested by the owner and is free "
+                        f"at {scheduled}."
+                    )
+            else:
+                base = (
+                    f"{choice.name} handles {task.type} and can start at "
+                    f"{scheduled}"
+                    + ("" if not was_moved else f" (requested {original_time} wasn't open)")
+                    + "."
+                )
+                reason = ("; ".join(notes) + " — " if notes else "") + base
+
+            entries.append(
+                StaffedEntry(
+                    activity=task,
+                    employee_name=choice.name,
+                    scheduled_time=scheduled,
+                    original_time=original_time,
+                    was_moved=was_moved,
+                    preference_honored=preference_honored,
+                    reason=reason,
+                )
+            )
+
+        entries.sort(
+            key=lambda e: (e.scheduled_time is None, e.scheduled_time or "")
+        )
+        return entries
+
+    def unassigned_tasks(self, date: str) -> List[Activity]:
+        """Return the date's pending tasks that have no staffer assigned."""
+        return [
+            t for t in self.get_tasks_by_date(date)
+            if not t.is_complete and not t.caretaker_name
+        ]
 
     def _find_pet(self, pet_name: str) -> Optional[Pet]:
         """Return the first pet matching the given name across all owners."""
